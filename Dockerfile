@@ -1,4 +1,4 @@
-FROM node:26.13.1-alpine AS client
+FROM node:26.14.0-alpine AS client
 WORKDIR /client
 COPY client/package.json client/package-lock.json ./
 RUN npm ci --no-audit --no-fund
