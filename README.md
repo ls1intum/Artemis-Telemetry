@@ -43,14 +43,15 @@ the session. HTTP Basic remains supported for existing read-only API clients.
 
 ### Local development and builds
 
-Use Java 25, Docker (for tests), and Node **24.21.0** (or an Angular-compatible version).
+Use Java 25, Docker (for tests), and Node **24.21.0** (or an Angular-compatible version) with pnpm 12 (the version is pinned in `client/package.json`).
 
 ```sh
-npm ci --prefix client
-npm start --prefix client        # http://localhost:4200, proxies /api to localhost:8080
+npm install --global pnpm@12.29.0   # once; Node 25+ no longer bundles Corepack
+pnpm --dir client install --frozen-lockfile
+pnpm --dir client start          # http://localhost:4200, proxies /api to localhost:8080
 ./gradlew bootRun                # provide database and account configuration via env/YAML
-npm test --prefix client
-npm run typecheck --prefix client
+pnpm --dir client test
+pnpm --dir client run typecheck
 ./gradlew test bootJar           # builds and packages Angular into the executable JAR
 ```
 

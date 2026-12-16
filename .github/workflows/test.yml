@@ -18,13 +18,16 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: gradle
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          version: 12.29.0
       - uses: actions/setup-node@v7.1.0
         with:
-          node-version: '26.13.1'
-          cache: npm
-          cache-dependency-path: client/package-lock.json
-      - run: npm ci --prefix client --no-audit --no-fund
-      - run: npm test --prefix client
-      - run: npm run typecheck --prefix client
+          node-version: '26.15.0'
+          cache: pnpm
+          cache-dependency-path: client/pnpm-lock.yaml
+      - run: pnpm --dir client install --frozen-lockfile
+      - run: pnpm --dir client test
+      - run: pnpm --dir client run typecheck
       - run: sh scripts/test-database-upgrade.sh
       - run: ./gradlew test bootJar

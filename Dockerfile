@@ -1,11 +1,13 @@
-FROM node:26.13.1-alpine AS client
+FROM node:26.15.0-alpine AS client
 WORKDIR /client
-COPY client/package.json client/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# Node 26 images no longer ship Corepack. Keep this version equal to `packageManager` in client/package.json.
+RUN npm install --global pnpm@12.29.0
+COPY client/package.json client/pnpm-lock.yaml client/pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 COPY client/ ./
-RUN npm run build
+RUN pnpm run build
 
-FROM gradle:9.9.2-jdk25 AS build
+FROM gradle:9.9.4-jdk25 AS build
 
 COPY --chown=gradle:gradle . /home/gradle/src
 WORKDIR /home/gradle/src
