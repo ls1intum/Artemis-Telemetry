@@ -40,15 +40,15 @@ tasks.named("test") {
 def skipClient = providers.gradleProperty('skipClient').isPresent()
 tasks.register('clientInstall', Exec) {
     workingDir 'client'
-    commandLine 'npm', 'ci', '--no-audit', '--no-fund'
-    inputs.files('client/package.json', 'client/package-lock.json')
+    commandLine 'pnpm', 'install', '--frozen-lockfile'
+    inputs.files('client/package.json', 'client/pnpm-lock.yaml', 'client/pnpm-workspace.yaml')
     outputs.dir('client/node_modules')
     onlyIf { !skipClient }
 }
 tasks.register('clientBuild', Exec) {
     dependsOn 'clientInstall'
     workingDir 'client'
-    commandLine 'npm', 'run', 'build'
+    commandLine 'pnpm', 'run', 'build'
     inputs.files(fileTree('client') { exclude 'node_modules/**', 'dist/**', '.angular/**' })
     outputs.dir('client/dist')
     onlyIf { !skipClient }

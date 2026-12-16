@@ -1,0 +1,7 @@
+# Packages whose install scripts may run. pnpm skips every other install script, so native
+# binaries are only built for these. Maintained with `pnpm approve-builds`.
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
