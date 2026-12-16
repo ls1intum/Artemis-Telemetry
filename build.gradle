@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "de.tum.cit.aet"
-version = "0.1.1"
+version = "0.2.1"
 
 java {
     toolchain {
@@ -30,6 +30,11 @@ dependencies {
     testImplementation "org.testcontainers:testcontainers-postgresql"
     testImplementation "org.testcontainers:testcontainers-junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+// Writes META-INF/build-info.properties, so /management/info reports the version that is deployed.
+springBoot {
+    buildInfo()
 }
 
 tasks.named("test") {
