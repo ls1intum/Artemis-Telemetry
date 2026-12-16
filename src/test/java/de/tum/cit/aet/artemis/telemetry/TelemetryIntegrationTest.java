@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.sql.DriverManager;
@@ -305,6 +306,12 @@ class TelemetryIntegrationTest {
         var instance = service.getDashboard().stream().filter(i -> i.id().equals(latest.getInstanceId())).findFirst().orElseThrow();
         assertThat(instance.latestStartup().adminName()).isNull();
         assertThat(instance.latestStartup().contact()).isNull();
+    }
+
+    @Test
+    void infoEndpointReportsOnlyTheBuildVersion() throws Exception {
+        mvc.perform(get("/management/info")).andExpect(status().isOk()).andExpect(jsonPath("$.build.version").value(org.hamcrest.Matchers.matchesPattern("\\d+\\.\\d+\\.\\d+")))
+                .andExpect(jsonPath("$.git").doesNotExist()).andExpect(jsonPath("$.env").doesNotExist());
     }
 
 }
