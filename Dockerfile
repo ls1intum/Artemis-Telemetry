@@ -1,4 +1,4 @@
-FROM node:26.15.0-alpine AS client
+FROM node:26.15.1-alpine AS client
 WORKDIR /client
 # Node 26 images no longer ship Corepack. Keep this version equal to `packageManager` in client/package.json.
 RUN npm install --global pnpm@12.29.0
