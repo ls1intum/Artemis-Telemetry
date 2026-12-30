@@ -201,8 +201,8 @@ importers:
         specifier: 22.3.3
         version: 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
       '@fontsource/source-sans-3':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^6.0.0
+        version: 6.0.1
       rxjs:
         specifier: ~7.8.2
         version: 7.8.2
@@ -593,8 +593,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/source-sans-3@5.3.2':
-    resolution: {integrity: sha512-outzgu8IAX3zQ/YI5IxjDQ1Ibg7ksY/2lsqF2IoLWcy7awDHm6SuPVJCoqpLak8RIQbWvzqJqcx0b9tY8PSQKg==}
+  '@fontsource/source-sans-3@6.0.1':
+    resolution: {integrity: sha512-JYDlnwS4eKy1WsbeoRCUgb9eVQF80rf/pGojEVNzzavxFklydgY7liFrEUWye1DhnYk6GYHQR3ysdwyuI9hZFQ==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -2740,7 +2740,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/source-sans-3@5.3.2': {}
+  '@fontsource/source-sans-3@6.0.1': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true
